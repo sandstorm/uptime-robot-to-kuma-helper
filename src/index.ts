@@ -173,7 +173,7 @@ const createMonitorHTTP = async (page: Page, monitor: UptimeRobotMonitor) => {
 const createMonitorKeyword = async (page: Page, monitor: UptimeRobotMonitor) => {
     await page.getByLabel("Monitor Type").selectOption("HTTP(s) - Keyword")
     await page.getByLabel('URL').fill(monitor.url)
-    await page.getByLabel('Keyword').fill(monitor.keyword_value)
+    await page.getByRole('textbox', { name: 'Keyword' }).fill(monitor.keyword_value)
 }
 
 const createMonitorPort = async (page: Page, monitor: UptimeRobotMonitor) => {
